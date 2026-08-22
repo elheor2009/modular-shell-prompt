@@ -1,0 +1,9 @@
+# String values read at shell start by prompt_config_get.
+separator = " "
+git_enabled = "1"
+show_exit_code = "1"
+max_path_depth = "3"
+user_color = "green"
+path_color = "blue"
+git_color = "magenta"
+exit_color = "red"
