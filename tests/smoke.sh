@@ -58,6 +58,19 @@ test_ps1_is_populated() {
   [ -n "$PS1" ]
 }
 
+test_exit_segment_quiet_on_success() {
+  [ -z "$(prompt_segment_exit 0)" ]
+}
+
+test_exit_segment_reports_code() {
+  local out
+  out="$(prompt_segment_exit 7)"
+  case "$out" in
+    *7*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 check "separator comes from prompt.toml" test_separator_from_config
 check "missing config key uses fallback" test_missing_key_falls_back
 check "short path is left alone" test_trim_keeps_short_path
@@ -65,6 +78,8 @@ check "long path is shortened" test_trim_shortens_long_path
 check "join skips empty segments" test_join_skips_empty_segments
 check "paint keeps the text" test_paint_keeps_text
 check "PS1 is populated" test_ps1_is_populated
+check "exit segment quiet on success" test_exit_segment_quiet_on_success
+check "exit segment reports the code" test_exit_segment_reports_code
 
 if [ "$failures" -ne 0 ]; then
   printf '%s check(s) failed\n' "$failures"
